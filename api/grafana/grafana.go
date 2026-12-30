@@ -43,6 +43,7 @@ func (cl APIClient) GetDashboards(ctx context.Context, page int) ([]ListedDashbo
 	err := cl.Request(ctx, http.MethodGet, "search?"+url.Values{
 		"limit": []string{"5000"},
 		"page":  []string{strconv.Itoa(page)},
+		"type":  []string{"dash-db"},
 	}.Encode(), &out)
 	return out, err
 }
